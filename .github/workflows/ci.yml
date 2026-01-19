@@ -3,13 +3,16 @@ on:
     branches:
       - main
 
-steps:
-  - uses: actions/checkout@v5
-  - name: Set up JDK 11 for x64
-    uses: actions/setup-java@v4
-    with:
-      java-version: '11'
-      distribution: 'temurin'
-      architecture: x64
-  - name: Run the Maven verify phase
-    run: mvn --batch-mode --update-snapshots verify
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Set up JDK 11 for x64
+        uses: actions/setup-java@v4
+        with:
+          java-version: '11'
+          distribution: 'temurin'
+          architecture: x64
+      - name: Run the Maven verify phase
+        run: mvn --batch-mode --update-snapshots verify
